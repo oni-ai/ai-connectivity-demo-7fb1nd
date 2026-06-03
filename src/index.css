@@ -1,0 +1,167 @@
+/* =========================================================================
+   AI Connectivity — design system
+   "Operator's console": deep ink, blueprint grid, amber signal + teal-safe.
+   ========================================================================= */
+
+:root {
+  /* --- ink / surfaces --- */
+  --ink-900: #070a0e;
+  --ink-800: #0a0d12;
+  --ink-700: #0e131a;
+  --ink-600: #131a23;
+  --line: #1d2630;
+  --line-bright: #2b3744;
+
+  /* --- text --- */
+  --bone: #ece9e1;
+  --bone-dim: #aeb6bf;
+  --bone-faint: #6c7884;
+
+  /* --- accents --- */
+  --amber: #ffb02e;        /* live signal / primary */
+  --amber-deep: #f08a1d;
+  --teal: #2ee6c8;         /* safe / connected */
+  --teal-deep: #15b39a;
+  --rose: #ff6b6b;         /* danger / destructive */
+
+  --amber-glow: rgba(255, 176, 46, 0.14);
+  --teal-glow: rgba(46, 230, 200, 0.12);
+
+  /* --- type --- */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-body: "Sora", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* --- structure --- */
+  --maxw: 1180px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--bone);
+  background-color: var(--ink-800);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+  overflow-x: hidden;
+
+  /* layered atmosphere: blueprint grid + radial glows */
+  background-image:
+    radial-gradient(900px 520px at 78% -8%, var(--amber-glow), transparent 60%),
+    radial-gradient(760px 520px at 10% 6%, var(--teal-glow), transparent 55%),
+    linear-gradient(transparent 0 31px, rgba(46, 58, 72, 0.06) 31px 32px),
+    linear-gradient(90deg, transparent 0 31px, rgba(46, 58, 72, 0.06) 31px 32px),
+    linear-gradient(180deg, var(--ink-900), var(--ink-800) 40%);
+  background-size: auto, auto, 32px 32px, 32px 32px, auto;
+  background-attachment: fixed;
+}
+
+/* faint film grain overlay for depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  transition: color 0.18s var(--ease);
+}
+a:hover {
+  color: var(--amber);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* shared utilities ------------------------------------------------------- */
+
+.shell {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 3rem);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.kicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* reveal-on-load / on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: rise 0.9s var(--ease) forwards;
+}
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

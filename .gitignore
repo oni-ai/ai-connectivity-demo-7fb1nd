@@ -1,0 +1,39 @@
+# --- dependencies ---
+node_modules/
+
+# --- build output ---
+dist/
+dist-ssr/
+
+# --- local demo state (machine-specific resource names; non-secret) ---
+.demo-state.json
+
+# --- environment & secrets — NEVER COMMIT ---
+.env
+.env.local
+.env.*.local
+*.secret
+*.secret.*
+*.token
+*.pem
+
+# --- Playwright local artifacts ---
+test-results/
+playwright-report/
+.playwright/
+
+# --- logs ---
+*.log
+npm-debug.log*
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# NOTE: .vscode/mcp.json is intentionally committed (shared project MCP config).
+# NOTE: public/demo-config.json is intentionally committed (Live API demo default).
+# NOTE: docs/assets/*.png (proof screenshots) are intentionally committed.

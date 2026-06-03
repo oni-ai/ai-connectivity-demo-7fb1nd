@@ -1,0 +1,14 @@
+{
+  "$comment": "Project-scoped MCP servers for Claude Code (and Cursor — both use the 'mcpServers' key). Claude Code reads this automatically from the repo root and asks for approval before first use (security). VS Code uses .vscode/mcp.json instead, which uses a 'servers' key. No secrets live in this file.",
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless", "--isolated"]
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

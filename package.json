@@ -1,0 +1,24 @@
+{
+  "name": "ai-connectivity-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI Connectivity: From Chatbot to Operator — a live demo proving AI value comes from safely connecting to APIs, CLIs, MCP, GitHub, and Azure.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.7.2",
+    "vite": "^7.0.0"
+  }
+}
